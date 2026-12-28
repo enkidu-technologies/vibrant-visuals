@@ -1,21 +1,11 @@
-
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, Menu, Sparkles } from "lucide-react";
+import { ArrowUpRight, Home, Info, Mail } from "lucide-react";
 import { motion } from "framer-motion";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 
 const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Contact", path: "/contact" },
+  { name: "Home", path: "/", icon: Home },
+  { name: "About", path: "/about", icon: Info },
+  { name: "Contact", path: "/contact", icon: Mail },
 ];
 
 export default function Navbar() {
@@ -24,86 +14,38 @@ export default function Navbar() {
       initial={{ y: -30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 z-50 w-full px-4 pt-4 sm:px-6"
+      className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-6 sm:pt-4"
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/70 bg-white/75 px-5 py-3 shadow-[0_8px_35px_rgba(32,33,59,0.07)] backdrop-blur-2xl sm:px-7">
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-primary/20">
-            <Sparkles size={21} />
-          </span>
-          <span className="flex flex-col">
-            <span className="text-base font-bold tracking-tight text-heading">
-              Vibrant Visuals
-            </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-body">
-              Media Pvt. Ltd.
-            </span>
+      <nav className="mx-auto flex min-h-16 max-w-7xl items-center justify-between rounded-2xl border border-white/80 bg-white/75 px-3 py-2 shadow-[0_8px_35px_rgba(32,33,59,0.09)] backdrop-blur-2xl sm:min-h-[4.5rem] sm:px-6">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5">
+          <img src="/logo.png" alt="" className="size-9 shrink-0 rounded-xl object-contain sm:size-10" />
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-sm font-bold tracking-tight text-heading sm:text-base">Vibrant Visuals</span>
+            <span className="text-[8px] font-semibold uppercase tracking-[0.16em] text-body sm:text-[10px] sm:tracking-[0.2em]">Media Pvt. Ltd.</span>
           </span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === "/"}
-              className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-primary"
-                    : "text-body hover:text-primary"
-                }`
-              }
-            >
-              {link.name}
+          {navLinks.map(({ name, path }) => (
+            <NavLink key={path} to={path} end={path === "/"} className={({ isActive }) => `text-sm font-medium transition-colors ${isActive ? "text-primary" : "text-body hover:text-primary"}`}>
+              {name}
             </NavLink>
           ))}
         </div>
 
-        <Link
-          to="/contact"
-          className="hidden items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90 md:flex"
-        >
-          Let's Talk <ArrowUpRight size={16} />
+        <Link to="/contact" className="hidden items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary/90 md:flex">
+          Let&apos;s Talk <ArrowUpRight size={16} />
         </Link>
+        <div className="text-right text-[10px] font-medium text-body md:hidden">Creativity · Ideas · Impact</div>
+      </nav>
 
-        <Sheet>
-          <SheetTrigger className="flex size-10 items-center justify-center rounded-xl border border-border text-heading transition-colors hover:bg-primary/5 md:hidden">
-            <Menu size={21} />
-          </SheetTrigger>
-          <SheetContent side="right" className="w-[300px] border-border bg-background">
-            <SheetHeader className="text-left">
-              <SheetTitle className="text-heading">Vibrant Visuals</SheetTitle>
-              <SheetDescription>
-                Creativity. Ideas. Impact.
-              </SheetDescription>
-            </SheetHeader>
-
-            <div className="mt-10 flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <SheetClose key={link.path} render={<NavLink
-                  to={link.path}
-                  end={link.path === "/"}
-                  className={({ isActive }) =>
-                    `rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-                      isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-body hover:bg-primary/5 hover:text-primary"
-                    }`
-                  }
-                />}>
-                  {link.name}
-                </SheetClose>
-              ))}
-              <SheetClose render={<Link
-                to="/contact"
-                className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white"
-              />}>
-                Let's Talk <ArrowUpRight size={16} />
-              </SheetClose>
-            </div>
-          </SheetContent>
-        </Sheet>
+      <nav aria-label="Mobile navigation" className="mobile-bottom-nav fixed inset-x-3 bottom-3 z-50 mx-auto grid max-w-sm grid-cols-3 rounded-2xl border border-white/60 bg-white/75 p-2 shadow-[0_12px_40px_rgba(32,33,59,0.2)] backdrop-blur-2xl md:hidden">
+        {navLinks.map(({ name, path, icon: Icon }) => (
+          <NavLink key={path} to={path} end={path === "/"} className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${isActive ? "bg-primary text-white shadow-md shadow-primary/20" : "text-body hover:bg-primary/5 hover:text-primary"}`}>
+            <Icon size={19} strokeWidth={2.2} aria-hidden="true" />
+            <span>{name}</span>
+          </NavLink>
+        ))}
       </nav>
     </motion.header>
   );

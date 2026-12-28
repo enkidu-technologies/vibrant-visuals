@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -23,6 +22,7 @@ const publications = [
   {
     number: "01",
     title: "Iconic Parents",
+    image: "/iconic-parents.webp",
     subtitle: "Celebrating the journey of parenthood",
     description:
       "Thoughtful stories, expert perspectives and inspiring content that celebrate the beautiful journey of raising the next generation.",
@@ -34,6 +34,7 @@ const publications = [
   {
     number: "02",
     title: "Parenting Insight",
+    image: "/parenting-insight.png",
     subtitle: "Knowledge that nurtures tomorrow",
     description:
       "Explore practical guidance, meaningful insights and expert knowledge to help parents make informed decisions.",
@@ -75,183 +76,215 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-        <div className="pointer-events-none absolute -left-40 top-10 size-[450px] rounded-full bg-primary/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-40 top-20 size-[400px] rounded-full bg-secondary/10 blur-[120px]" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-[#F8F9FC] px-4 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-20">
+        <div className="pointer-events-none absolute inset-0 opacity-40">
+          <div className="absolute right-0 top-0 size-[500px] rounded-full border border-primary/10" />
+          <div className="absolute right-12 top-12 size-[400px] rounded-full border border-primary/10" />
+          <div className="absolute bottom-0 left-0 size-80 rounded-full border border-secondary/10" />
+        </div>
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          {/* Content */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={{
-              visible: { transition: { staggerChildren: 0.15 } },
+              visible: { transition: { staggerChildren: 0.12 } },
             }}
           >
-            <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-xs font-semibold text-primary shadow-sm backdrop-blur-xl">
-                <Sparkles size={14} />
-                Creativity • Knowledge • Impact
+            <motion.div variants={fadeUp}>
+              <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-3 py-2 text-[10px] font-semibold tracking-wide text-primary shadow-sm backdrop-blur-xl sm:px-4 sm:text-xs">
+                <span className="size-2 rounded-full bg-secondary" />
+                VIBRANT VISUALS MEDIA PRIVATE LIMITED
               </span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.7 }}
-              className="mt-7 max-w-2xl text-4xl font-bold leading-[1.15] tracking-tight text-heading sm:text-5xl lg:text-6xl"
+              className="mt-8 max-w-2xl text-[clamp(2.15rem,9vw,3rem)] font-bold leading-[1.13] tracking-tight text-heading sm:text-5xl lg:text-[4.2rem]"
             >
-              Ideas That Inspire.
-              <span className="relative mt-2 block text-primary">
-                Stories That Matter.
-                <span className="absolute -bottom-2 left-0 h-1 w-24 rounded-full bg-accent" />
+              Creating Stories.
+              <span className="mt-2 block text-primary">
+                Inspiring Perspectives.
               </span>
+              <span className="mt-2 block">Shaping Tomorrow.</span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              transition={{ duration: 0.7 }}
-              className="mt-8 max-w-xl text-base leading-8 text-body sm:text-lg"
+              className="mt-7 max-w-xl text-base leading-8 text-body sm:text-lg"
             >
-              We bring creativity, knowledge and meaningful storytelling
-              together to create experiences that inform, inspire and make
-              a difference.
+              We bring ideas, creativity and meaningful storytelling together to
+              create content that informs, inspires and makes a lasting impact.
             </motion.p>
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.7 }}
-              className="mt-9 flex flex-wrap gap-4"
-            >
+            <motion.div variants={fadeUp} className="mt-9 flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:gap-4">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-3 rounded-xl bg-primary px-6 py-4 text-sm font-semibold text-white shadow-xl shadow-primary/20 transition-all hover:-translate-y-1 hover:bg-primary/90"
+                className="group inline-flex items-center justify-center gap-3 rounded-xl bg-primary px-5 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-primary/15 transition-all hover:-translate-y-1 hover:shadow-xl sm:px-6"
               >
-                Discover Our Story <ArrowUpRight size={18} />
+                Discover Our Story
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
+
               <a
                 href="#publications"
-                className="inline-flex items-center gap-3 rounded-xl border border-border bg-white/70 px-6 py-4 text-sm font-semibold text-heading backdrop-blur-xl transition-all hover:border-primary/30 hover:text-primary"
+                className="inline-flex items-center justify-center gap-3 rounded-xl border border-border bg-white/70 px-5 py-4 text-center text-sm font-semibold text-heading backdrop-blur-xl transition-all hover:border-primary/30 hover:text-primary sm:px-6"
               >
-                Explore Publications <ArrowRight size={17} />
+                Explore Publications
+                <ArrowRight size={17} />
               </a>
             </motion.div>
 
             <motion.div
               variants={fadeUp}
-              transition={{ duration: 0.7 }}
-              className="mt-12 flex flex-wrap items-center gap-5 text-sm text-body"
+              className="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-border pt-7"
             >
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-secondary" />
-                Meaningful Content
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-secondary" />
-                Thoughtful Perspectives
-              </span>
+              {[
+                "Creative Excellence",
+                "Meaningful Content",
+                "Lasting Impact",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="flex items-center gap-2 text-xs font-semibold text-body sm:text-sm"
+                >
+                  <CheckCircle2 size={16} className="shrink-0 text-secondary" />
+                  {item}
+                </span>
+              ))}
             </motion.div>
           </motion.div>
 
           {/* Editorial visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 25 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-lg"
+            initial={{ opacity: 0, y: 35, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative mx-auto w-full max-w-xl"
           >
-            <div className="absolute inset-8 rounded-[3rem] bg-primary/10 blur-3xl" />
-
-            <div className="relative overflow-hidden rounded-[2rem] border border-white bg-white/60 p-5 shadow-[0_25px_80px_rgba(69,68,141,0.13)] backdrop-blur-2xl sm:p-7">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="size-2.5 rounded-full bg-secondary" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-heading">
-                    The Power of Stories
-                  </span>
+            {/* Main glass card */}
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/65 p-4 shadow-[0_25px_80px_rgba(32,33,59,0.10)] backdrop-blur-2xl sm:p-6">
+              <div className="flex items-center justify-between px-1">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
+                    Our Creative Universe
+                  </p>
+                  <h2 className="mt-1 text-lg font-bold text-heading">
+                    Stories With Purpose.
+                  </h2>
                 </div>
-                <Sparkles size={18} className="text-primary" />
+                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/5 text-primary">
+                  <Sparkles size={22} />
+                </span>
               </div>
 
-              <div className="relative mt-6 flex min-h-[340px] items-center justify-center overflow-hidden rounded-2xl bg-[#EDECF8] p-5">
-                <div className="absolute -right-20 -top-20 size-64 rounded-full bg-primary/15 blur-2xl" />
-                <div className="absolute -bottom-16 -left-16 size-52 rounded-full bg-secondary/20 blur-2xl" />
+              {/* Magazine showcase */}
+              <div className="relative mt-5 overflow-hidden rounded-2xl border border-border/60 bg-[#F0F1F6] p-5 sm:p-7">
+                <div className="absolute right-0 top-0 size-52 rounded-full border border-primary/10" />
+                <div className="absolute -bottom-20 -left-10 size-56 rounded-full border border-secondary/10" />
 
-                <motion.div
-                  animate={{ y: [0, -8, 0], rotate: [-3, -2, -3] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative z-10 w-52 -rotate-3 overflow-hidden rounded-xl bg-white p-4 shadow-2xl shadow-primary/20"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-primary">
-                      VIBRANT VISUALS
-                    </span>
-                    <Sparkles size={13} className="text-secondary" />
-                  </div>
-                  <div className="mt-5 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-primary">
-                    <div className="relative flex size-32 items-center justify-center rounded-full border border-white/20 bg-white/10">
-                      <Heart size={55} className="text-white" strokeWidth={1.3} />
-                      <span className="absolute -bottom-2 right-0 size-8 rounded-full bg-accent" />
+                <div className="relative flex min-h-[290px] items-center justify-center gap-3 sm:min-h-[340px] sm:gap-5">
+                  <motion.div
+                    animate={{ y: [0, -8, 0], rotate: [-5, -3, -5] }}
+                    transition={{
+                      duration: 5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="relative z-10 w-[47%] max-w-[190px] overflow-hidden rounded-xl bg-white p-2.5 shadow-2xl shadow-primary/10 sm:p-3"
+                  >
+                    <img
+                      src="/iconic-parents.webp"
+                      alt="Iconic Parents Magazine"
+                      className="aspect-[3/4] w-full rounded-lg object-cover"
+                    />
+                    <div className="px-1 pb-1 pt-3">
+                      <p className="text-[9px] font-bold uppercase tracking-wider text-primary">
+                        Lifestyle & Parenting
+                      </p>
+                      <h3 className="mt-1 text-sm font-bold leading-tight text-heading sm:text-base">
+                        Iconic Parents
+                      </h3>
                     </div>
-                  </div>
-                  <h3 className="mt-4 text-xl font-black leading-tight text-heading">
-                    STORIES
-                    <span className="block text-primary">THAT INSPIRE.</span>
-                  </h3>
-                  <div className="mt-3 h-1 w-12 rounded-full bg-secondary" />
-                  <p className="mt-3 text-[9px] leading-4 text-body">
-                    Ideas, knowledge and perspectives that create meaningful
-                    connections.
-                  </p>
-                </motion.div>
+                  </motion.div>
 
-                <motion.div
-                  animate={{ y: [0, 9, 0], rotate: [5, 7, 5] }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute right-5 top-10 z-20 w-32 rounded-xl border border-white/70 bg-white/80 p-3 shadow-xl backdrop-blur-xl sm:right-8 sm:w-36"
-                >
-                  <div className="flex size-9 items-center justify-center rounded-lg bg-secondary/15 text-secondary">
-                    <BookOpen size={19} />
-                  </div>
-                  <p className="mt-3 text-xs font-bold text-heading">
+                  <motion.div
+                    animate={{ y: [0, 9, 0], rotate: [5, 7, 5] }}
+                    transition={{
+                      duration: 5.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="relative z-10 mt-12 w-[47%] max-w-[190px] overflow-hidden rounded-xl bg-white p-2.5 shadow-2xl shadow-secondary/10 sm:p-3"
+                  >
+                    <img
+                      src="/parenting-insight.png"
+                      alt="Parenting Insight Magazine"
+                      className="aspect-[3/4] w-full rounded-lg object-cover"
+                    />
+                    <div className="px-1 pb-1 pt-3">
+                      <p className="text-[9px] font-bold uppercase tracking-wider text-secondary">
+                        Knowledge & Education
+                      </p>
+                      <h3 className="mt-1 text-sm font-bold leading-tight text-heading sm:text-base">
+                        Parenting Insight
+                      </h3>
+                    </div>
+                  </motion.div>
+                </div>
+              </div>
+
+              {/* Bottom information */}
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-white bg-white/60 p-4 backdrop-blur-xl">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <BookOpen size={18} />
+                  </span>
+                  <p className="mt-3 text-sm font-bold text-heading">
                     Knowledge
                   </p>
-                  <p className="mt-1 text-[10px] leading-4 text-body">
-                    Learn. Explore. Grow.
-                  </p>
-                </motion.div>
+                  <p className="mt-1 text-xs text-body">Ideas that empower.</p>
+                </div>
 
-                <motion.div
-                  animate={{ y: [0, -7, 0], rotate: [-5, -3, -5] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute bottom-9 left-4 z-20 rounded-xl border border-white/70 bg-white/80 p-3 shadow-xl backdrop-blur-xl sm:left-7"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-accent/20 text-heading">
-                      <Sparkles size={17} />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold text-heading">
-                        Creativity
-                      </p>
-                      <p className="text-[10px] text-body">Beyond Ideas</p>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-heading">
-                    Creativity with purpose
+                <div className="rounded-xl border border-white bg-white/60 p-4 backdrop-blur-xl">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+                    <Heart size={18} />
+                  </span>
+                  <p className="mt-3 text-sm font-bold text-heading">
+                    Creativity
                   </p>
                   <p className="mt-1 text-xs text-body">
-                    Inspiring ideas into meaningful experiences.
+                    Stories that connect.
                   </p>
-                </div>
-                <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <ArrowUpRight size={22} />
                 </div>
               </div>
             </div>
+
+            {/* Floating glass badge */}
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -right-2 top-24 z-20 hidden items-center gap-3 rounded-xl border border-white/80 bg-white/80 p-3 shadow-xl backdrop-blur-2xl sm:flex sm:-right-5"
+            >
+              <span className="flex size-9 items-center justify-center rounded-lg bg-accent/20 text-heading">
+                <Lightbulb size={19} />
+              </span>
+              <div>
+                <p className="text-xs font-bold text-heading">
+                  Ideas Into Impact
+                </p>
+                <p className="mt-1 text-[10px] text-body">
+                  Creativity with purpose
+                </p>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -297,7 +330,10 @@ export default function Home() {
             viewport={{ once: true, amount: 0.2 }}
             variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
           >
-            <motion.span variants={fadeUp} className="text-xs font-bold uppercase tracking-[0.2em] text-secondary">
+            <motion.span
+              variants={fadeUp}
+              className="text-xs font-bold uppercase tracking-[0.2em] text-secondary"
+            >
               Who We Are
             </motion.span>
             <motion.h2
@@ -307,15 +343,21 @@ export default function Home() {
               Creating Value Through
               <span className="text-primary"> Ideas & Innovation.</span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="mt-6 text-base leading-8 text-body">
+            <motion.p
+              variants={fadeUp}
+              className="mt-6 text-base leading-8 text-body"
+            >
               Vibrant Visuals Media Pvt. Ltd. is driven by the belief that
               meaningful content has the power to inform, inspire and create
               positive change.
             </motion.p>
-            <motion.p variants={fadeUp} className="mt-4 text-base leading-8 text-body">
+            <motion.p
+              variants={fadeUp}
+              className="mt-4 text-base leading-8 text-body"
+            >
               Through our publications and creative approach, we aim to bring
-              valuable perspectives, knowledge and engaging experiences to
-              our audience.
+              valuable perspectives, knowledge and engaging experiences to our
+              audience.
             </motion.p>
             <motion.div variants={fadeUp}>
               <Link
@@ -373,7 +415,10 @@ export default function Home() {
       </section>
 
       {/* Publications */}
-      <section id="publications" className="scroll-mt-28 bg-white px-5 py-24 sm:px-8 sm:py-28">
+      <section
+        id="publications"
+        className="scroll-mt-28 bg-white px-5 py-24 sm:px-8 sm:py-28"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-secondary">
@@ -398,29 +443,14 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 className="group overflow-hidden rounded-3xl border border-border bg-background transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10"
               >
-                <div className={`relative flex min-h-64 items-center justify-center overflow-hidden ${item.light}`}>
-                  <div className="absolute -right-12 -top-16 size-64 rounded-full bg-white/70 blur-3xl" />
-                  <div className={`relative flex h-52 w-40 flex-col justify-between overflow-hidden rounded-lg p-5 text-white shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 ${item.color}`}>
-                    <div className="flex items-center justify-between">
-                      <Sparkles size={17} />
-                      <span className="text-[9px] font-bold tracking-widest">
-                        VV MEDIA
-                      </span>
-                    </div>
-                    <div>
-                      <item.icon size={36} strokeWidth={1.4} />
-                      <h3 className="mt-4 text-2xl font-black leading-tight">
-                        {item.title}
-                      </h3>
-                      <div className="mt-3 h-1 w-10 rounded-full bg-accent" />
-                      <p className="mt-3 text-[9px] leading-4 text-white/75">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                    <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60">
-                      Publication
-                    </span>
-                  </div>
+                <div
+                  className={`relative flex min-h-64 items-center justify-center overflow-hidden ${item.light}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={`${item.title} magazine cover`}
+                    className="relative h-56 w-44 rounded-lg object-cover shadow-2xl transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2"
+                  />
                   <span className="absolute right-6 top-6 rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-[10px] font-semibold text-heading backdrop-blur-xl">
                     {item.tag}
                   </span>
@@ -440,7 +470,19 @@ export default function Home() {
                     {item.description}
                   </p>
                   <Link
-                    to="/contact"
+                    to={
+                      item.title === "Parenting Insight"
+                        ? "https://parentinginsight.in/"
+                        : "/about"
+                    }
+                    target={
+                      item.title === "Parenting Insight" ? "_blank" : undefined
+                    }
+                    rel={
+                      item.title === "Parenting Insight"
+                        ? "noreferrer"
+                        : undefined
+                    }
                     className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary transition-all hover:gap-4"
                   >
                     Know More <ArrowUpRight size={17} />
@@ -511,8 +553,8 @@ export default function Home() {
               </span>
             </h2>
             <p className="mt-6 text-sm leading-7 text-white/70 sm:text-base">
-              Have a question, an idea or an opportunity to collaborate?
-              We'd love to hear from you.
+              Have a question, an idea or an opportunity to collaborate? We'd
+              love to hear from you.
             </p>
             <Link
               to="/contact"

@@ -145,5 +145,35 @@
   }
   html {
     @apply font-sans;
+    min-width: 320px;
+    width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+  body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+  img, video, canvas, svg {
+    max-width: 100%;
+  }
+  button, input, textarea, select {
+    font: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+  }
+}
+
+.mobile-bottom-nav {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 400px) {
+  .mobile-bottom-nav {
+    left: max(0.75rem, env(safe-area-inset-left));
+    right: max(0.75rem, env(safe-area-inset-right));
   }
 }
