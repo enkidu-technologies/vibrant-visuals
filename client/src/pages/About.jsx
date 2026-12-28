@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Film, Lightbulb, Mic2, Newspaper, Radio, Sparkles, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Film, Mic2, Newspaper, Radio, Sparkles, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const formats = [

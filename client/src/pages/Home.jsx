@@ -469,24 +469,23 @@ export default function Home() {
                   <p className="mt-3 text-sm leading-7 text-body">
                     {item.description}
                   </p>
-                  <Link
-                    to={
-                      item.title === "Parenting Insight"
-                        ? "https://parentinginsight.in/"
-                        : "/about"
-                    }
-                    target={
-                      item.title === "Parenting Insight" ? "_blank" : undefined
-                    }
-                    rel={
-                      item.title === "Parenting Insight"
-                        ? "noreferrer"
-                        : undefined
-                    }
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary transition-all hover:gap-4"
-                  >
-                    Know More <ArrowUpRight size={17} />
-                  </Link>
+                  {item.title === "Parenting Insight" ? (
+                    <a
+                      href="https://parentinginsight.in/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary transition-all hover:gap-4"
+                    >
+                      Know More <ArrowUpRight size={17} />
+                    </a>
+                  ) : (
+                    <Link
+                      to="/about"
+                      className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary transition-all hover:gap-4"
+                    >
+                      Know More <ArrowUpRight size={17} />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             ))}

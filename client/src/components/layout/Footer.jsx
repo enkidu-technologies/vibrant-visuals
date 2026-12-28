@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const quickLinks = [
   { name: "Home", to: "/" },
   { name: "About Us", to: "/about" },
-  { name: "Publications", to: "/#publications" },
+  { name: "Publications", to: "/#publications", isAnchor: true },
   { name: "Contact", to: "/contact" },
 ];
 
@@ -65,7 +65,16 @@ export default function Footer() {
             <ul className="mt-6 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.to}>
-                  <Link
+                  {link.isAnchor ? <a
+                    href={link.to}
+                    className="group inline-flex items-center gap-2 text-sm text-body transition-colors hover:text-primary"
+                  >
+                    <ArrowRight
+                      size={14}
+                      className="-ml-5 opacity-0 transition-all group-hover:ml-0 group-hover:opacity-100"
+                    />
+                    {link.name}
+                  </a> : <Link
                     to={link.to}
                     className="group inline-flex items-center gap-2 text-sm text-body transition-colors hover:text-primary"
                   >
@@ -74,7 +83,7 @@ export default function Footer() {
                       className="-ml-5 opacity-0 transition-all group-hover:ml-0 group-hover:opacity-100"
                     />
                     {link.name}
-                  </Link>
+                  </Link>}
                 </li>
               ))}
             </ul>

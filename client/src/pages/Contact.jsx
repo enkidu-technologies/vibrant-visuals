@@ -3,10 +3,25 @@ import { useState } from "react";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setError("");
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/contact`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.message || "Unable to send your message.");
+      setSubmitted(true);
+      form.reset();
+    } catch (err) { setError(err.message || "Unable to send your message. Please try again."); }
+    finally { setLoading(false); }
   }
 
   return (
@@ -46,6 +61,7 @@ export default function Contact() {
                   required
                   name="name"
                   autoComplete="name"
+                  maxLength="120"
                   className="h-12 rounded-xl border border-border bg-background px-4 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
                   placeholder="Your name"
                 />
@@ -57,6 +73,7 @@ export default function Contact() {
                   type="email"
                   name="email"
                   autoComplete="email"
+                  maxLength="254"
                   className="h-12 rounded-xl border border-border bg-background px-4 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
                   placeholder="you@example.com"
                 />
@@ -67,6 +84,7 @@ export default function Contact() {
               <input
                 required
                 name="subject"
+                maxLength="200"
                 className="h-12 rounded-xl border border-border bg-background px-4 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
                 placeholder="How can we help?"
               />
@@ -77,17 +95,19 @@ export default function Contact() {
                 required
                 name="message"
                 rows="6"
+                maxLength="5000"
                 className="resize-y rounded-xl border border-border bg-background px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
                 placeholder="Tell us about your idea..."
               />
             </label>
             {submitted && (
               <p role="status" className="mt-5 rounded-xl bg-secondary/10 px-4 py-3 text-sm font-semibold text-heading">
-                Thanks for your message. Please email us directly to ensure it reaches the team.
+                Thanks for your message. We’ll be in touch soon.
               </p>
             )}
-            <button type="submit" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-primary/90">
-              Send Message <Send size={17} />
+            {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
+            <button disabled={loading} aria-busy={loading} type="submit" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-primary/90 disabled:opacity-60">
+              {loading ? "Sending…" : "Send Message"} <Send size={17} />
             </button>
           </form>
         </div>
